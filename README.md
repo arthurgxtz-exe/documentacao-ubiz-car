@@ -82,7 +82,7 @@ flowchart LR
 
 ## API da Machine
 
-A **Machine** lista o Ubiz Car entre os aplicativos que usam sua plataforma. A API pública de integração da Machine documenta três operações do fluxo de corridas. [Plataforma de mobilidade da Machine](https://drivermachine.com.br/)
+O Ubiz Car usa a plataforma **Machine**, cuja API de integração permite estimar, solicitar e acompanhar corridas.
 
 | Operação | Rota | Como funciona |
 | --- | --- | --- |
