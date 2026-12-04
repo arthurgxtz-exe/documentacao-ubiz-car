@@ -20,17 +20,13 @@ O Ubiz Car é uma plataforma de mobilidade urbana que conecta passageiros a moto
 
 As capturas foram editadas para ocultar a localização, os destinos, os horários e valores das corridas e os dados de perfil. Na aba **Atividade**, os estados das solicitações continuam visíveis para comparação com o fluxograma.
 
-### Cupons no aplicativo do passageiro
+### Cupons e Notificações
 
-<img src="docs/cupons.png" alt="Tela do Ubiz Car com cupom de valor fixo, cupom percentual e botões para aplicar e resgatar" width="260">
+| Cupons | Notificações |
+| --- | --- |
+| <img src="docs/cupons.png" alt="Tela do Ubiz Car com cupom de valor fixo, cupom percentual e botões para aplicar e resgatar" width="210"> | <img src="docs/notificacoes.jpeg" alt="Tela de notificações com mensagens datadas e marcadas como novas" width="210"> |
 
-A tela exibe um desconto em valor fixo e outro em porcentagem, com a validade de cada oferta. Os identificadores dos cupons foram ocultados na imagem.
-
-### Notificações
-
-<img src="docs/notificacoes.jpeg" alt="Tela de notificações com mensagens datadas e marcadas como novas" width="260">
-
-A tela organiza os avisos por data e identifica as mensagens novas.
+Em **Cupons**, os descontos aparecem em valor fixo ou porcentagem, com a validade de cada oferta. Os identificadores dos cupons foram ocultados. Em **Notificações**, os avisos são organizados por data e as mensagens novas aparecem destacadas.
 
 ## Fluxo principal de uma corrida
 
