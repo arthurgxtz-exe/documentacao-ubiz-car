@@ -105,58 +105,16 @@ A **Guest Rides API** da Uber permite comparar as etapas de estimativa, solicita
 
 A Uber descreve também como agrupa solicitações próximas para considerar fatores como trânsito, geografia e tempo de espera. [Como a Uber combina passageiros e motoristas](https://www.uber.com/us/en/marketplace/matching/)
 
-## Implementação e análise do protótipo
-
-O protótipo [`demo_corridas.py`](demo_corridas.py) implementa três etapas do fluxo de corridas em uma API local: estimativa, registro da solicitação e atualização de estado. O servidor usa a biblioteca padrão do Python para processar HTTP e JSON e o SQLite para persistir as corridas. A demonstração recebe a distância em metros e aplica uma tarifa de exemplo de R$ 5,00 mais R$ 2,00 por quilômetro.
-
-| Rota do protótipo | Operação |
-| --- | --- |
-| `POST /estimativas` | Calcula o preço de demonstração sem gravar uma corrida. |
-| `POST /corridas` | Cria uma solicitação e retorna o identificador. |
-| `PATCH /corridas/{id}` | Atualiza o estado. Uma transição inválida retorna HTTP 409. |
-| `GET /corridas` | Lista os pedidos gravados. |
-
-O esquema está na constante `SCHEMA`. A tabela `corridas` armazena o identificador, origem, destino, distância em metros, estimativa em centavos, estado e data de criação. A função `dados_da_corrida` valida os campos e calcula a estimativa. O método `do_PATCH` consulta `TRANSICOES` antes de aceitar uma mudança.
-
-Os testes locais confirmaram o cálculo da estimativa, a gravação no banco, a consulta do histórico e os desfechos `finalizada`, `cancelada` e `nao_atendida`. Também foi verificado o retorno HTTP 409 ao tentar finalizar uma corrida que ainda está no estado `solicitada`.
-
-### Testar no PowerShell
-
-Use Python 3.10 ou posterior. Na pasta extraída do trabalho, inicie a API em um terminal. Ela escuta somente no seu computador e cria o arquivo `corridas-demo.sqlite3`.
-
-```powershell
-python demo_corridas.py
-```
-
-Em outro terminal PowerShell, consulte uma estimativa, crie uma corrida e avance pelos estados até o fim. O exemplo de 3,2 km retorna 1.140 centavos, ou R$ 11,40.
-
-```powershell
-$base = 'http://127.0.0.1:8000'
-$trajeto = @{
-    origem = 'Praça Central'
-    destino = 'Biblioteca Municipal'
-    distancia_m = 3200
-} | ConvertTo-Json
-
-Invoke-RestMethod "$base/estimativas" -Method Post -ContentType 'application/json; charset=utf-8' -Body $trajeto
-$corrida = Invoke-RestMethod "$base/corridas" -Method Post -ContentType 'application/json; charset=utf-8' -Body $trajeto
-foreach ($estado in 'aceita', 'em_andamento', 'finalizada') {
-    $mudanca = @{ estado = $estado } | ConvertTo-Json
-    Invoke-RestMethod "$base/corridas/$($corrida.id)" -Method Patch -ContentType 'application/json' -Body $mudanca
-}
-Invoke-RestMethod "$base/corridas"
-```
-
 ## Demonstração para a turma
 
 1. Mostre **Início** e explique o que o passageiro precisa informar para consultar o valor.
 2. Percorra o fluxograma e aponte os três resultados que podem aparecer em **Atividade**.
 3. Mostre onde ficam **Cupons**, **Notificações** e **Conta**. Se demonstrar no app, pare na estimativa para evitar solicitar uma corrida real.
-4. Execute o protótipo local e mostre no código onde a estimativa é calculada e onde a mudança de estado é validada.
+4. Mostre na documentação da Machine as operações de estimativa, solicitação e acompanhamento.
 
 ## Metodologia e fontes
 
-O estudo foi realizado a partir da observação das telas do Ubiz Car Brasil e da documentação pública da Machine. A Uber foi usada como referência comparativa. A inspeção de código e os testes descritos no trabalho foram realizados sobre o protótipo desenvolvido para a demonstração.
+O estudo foi realizado a partir da observação das telas do Ubiz Car Brasil e da documentação pública da Machine. A Uber foi usada como referência comparativa. A análise técnica descreve a integração documentada pela Machine, com foco nas operações de corrida.
 
 - Capturas do aplicativo de passageiros fornecidas para este trabalho, em 4 de dezembro de 2026.
 - [Ubiz Car — Central de ajuda](https://www.ubizcar.com.br/ajuda/)
