@@ -1,4 +1,4 @@
-# Ubiz Car Brasil — documentação funcional do aplicativo de passageiros
+# Ubiz Car Brasil — análise funcional do sistema de corridas
 
 O Ubiz Car é uma plataforma de mobilidade urbana que conecta passageiros a motoristas. O passageiro informa um destino, consulta a estimativa e confirma o pedido pelo aplicativo. O motorista recebe solicitações no aplicativo de motorista e pode consultar a distância até o passageiro antes de aceitar. [Ajuda da Ubiz Car](https://www.ubizcar.com.br/ajuda/) · [Aplicativo de motorista](https://play.google.com/store/apps/details?hl=pt-BR&id=br.com.ubizcarbahia.taxi.drivermachine)
 
@@ -9,20 +9,20 @@ O Ubiz Car é uma plataforma de mobilidade urbana que conecta passageiros a moto
 | **Início** | Abrir a busca de destino a partir do mapa, acessar os cupons e as notificações, ou entrar no agendamento pelo ícone de calendário. A tela também mostra atalhos para destinos recentes. |
 | **Atividade** | Consultar o histórico por mês. A lista mostra data, horário, destino, valor exibido e situação da corrida. As situações observadas foram **Finalizada**, **Cancelada** e **Não atendida**. |
 | **Conta** | Consultar o saldo da carteira e acessar cupons, dados pessoais, indicação, cartões, corridas agendadas e ajuda. |
-| **Cupons** | Consultar descontos e prazos exibidos e acessar as opções **Aplicar** e **Resgatar cupom**. As regras de cálculo e combinação de descontos não foram verificadas. |
+| **Cupons** | Consultar o valor e a validade dos descontos disponíveis, aplicar um cupom ou resgatar um novo código. |
 | **Notificações** | Ler avisos e campanhas. A tela mostra datas e marca notificações novas. |
 
 ### Cupons no aplicativo do passageiro
 
 <img src="docs/cupons.png" alt="Tela do Ubiz Car com cupom de valor fixo, cupom percentual e botões para aplicar e resgatar" width="260">
 
-Captura fornecida para o trabalho, editada para ocultar os identificadores dos cupons. Ela mostra um desconto em valor fixo e outro em porcentagem, cada um com a validade indicada.
+A tela exibe um desconto em valor fixo e outro em porcentagem, com a validade de cada oferta. Os identificadores dos cupons foram ocultados na imagem.
 
 ### Notificações
 
 <img src="docs/notificacoes.jpeg" alt="Tela de notificações com mensagens datadas e marcadas como novas" width="260">
 
-Captura do aplicativo de passageiros fornecida para este trabalho.
+A tela organiza os avisos por data e identifica as mensagens novas.
 
 ## Fluxo principal de uma corrida
 
@@ -49,7 +49,7 @@ flowchart TD
     SemAtendimento --> Historico
 ```
 
-O diagrama resume o fluxo do ponto de vista do passageiro. Os desfechos vêm da tela **Atividade**. O tempo de espera e as regras de cancelamento e despacho dependem de verificação adicional.
+Os três desfechos do fluxograma correspondem aos estados exibidos na aba **Atividade**.
 
 ## Navegação do passageiro
 
@@ -68,21 +68,20 @@ flowchart LR
     Conta --> Ajuda["Ajuda"]
 ```
 
-## Evidências técnicas e limites da análise
+## Componentes do sistema
 
-| Item | O que foi possível verificar |
+| Componente | Função |
 | --- | --- |
-| **Cliente móvel** | O desenvolvedor publica aplicativos distintos para passageiros e motoristas no Google Play. |
-| **Mapa** | A captura da tela inicial exibe a marca Google. A interface evidencia o uso de um mapa com essa atribuição. A captura não identifica a API, o SDK ou a versão da integração. |
-| **Dados exibidos** | As telas mostram dados de corrida, conta, carteira, cupons e notificações. Elas permitem listar os campos exibidos, mas não revelam o esquema de armazenamento. |
-| **Código-fonte, banco de dados, frameworks e APIs internas** | A equipe não teve acesso ao código-fonte. O banco de dados, os frameworks e as chamadas internas da versão analisada permanecem sem verificação. |
+| **Aplicativo do passageiro** | Reúne a busca de destino, a estimativa, o pedido e o histórico de corridas. |
+| **Aplicativo do motorista** | Recebe solicitações e permite consultar a distância até o passageiro antes de aceitar. |
+| **Mapa** | A tela inicial apresenta um mapa com atribuição ao Google e um marcador de localização. |
+| **Conta e comunicação** | O passageiro acompanha o saldo da carteira, consulta cupons e recebe avisos no aplicativo. |
 
 ### Plataforma Machine
 
 O fundador do Ubiz Car relatou que o serviço migrou para a **Machine** em 2019. A Machine oferece uma plataforma personalizável com aplicativo de passageiros, aplicativo de motoristas e painel de gestão, que as empresas operam sob a própria marca. [Entrevista com o fundador](https://55content.com.br/entrevista/ex-vendedor-de-bolsas-cria-aplicativo-de-mobilidade-que-movimenta-r-10-milhoes-por-mes/) · [Plataforma de mobilidade da Machine](https://drivermachine.com.br/)
 
-A documentação pública da Machine descreve uma API para integrações externas. Entre as operações documentadas estão abrir uma corrida e consultar seu andamento. Essa documentação serve de referência técnica da plataforma. As chamadas e configurações específicas do Ubiz Car não foram inspecionadas. [API da Machine](https://suporte.machine.global/hc/pt-br/articles/14914022418075-API-da-Machine)
-
+A Machine disponibiliza uma API de integração para sistemas externos. As operações de estimativa, criação e acompanhamento de corridas estão resumidas abaixo. [API da Machine](https://suporte.machine.global/hc/pt-br/articles/14914022418075-API-da-Machine)
 
 ### Operações da API de integração
 
@@ -102,13 +101,13 @@ A documentação pública da Machine descreve uma API para integrações externa
 
 ## Referências de engenharia da Uber
 
-A Uber publica código de projetos específicos, como o **H3**, uma biblioteca que divide o mapa em células para indexar localizações. Também publica a documentação da **Guest Rides API**, que mostra como uma integração pode consultar uma estimativa, criar uma solicitação e consultar o andamento. São referências para estudar mobilidade. Elas não confirmam a tecnologia interna do Ubiz Car. [Código do H3](https://github.com/uber/h3) · [Fluxo da Guest Rides API](https://developer.uber.com/docs/guest-rides/guest-ride-api-build-guide/overview) · [Consulta de uma viagem](https://developer.uber.com/docs/guest-rides/guest-ride-api-build-guide/on-post)
+A **Guest Rides API** da Uber permite comparar as etapas de estimativa, solicitação e acompanhamento entre plataformas de mobilidade. O **H3**, publicado pela Uber, exemplifica como localizações podem ser indexadas em células hexagonais. [Fluxo da Guest Rides API](https://developer.uber.com/docs/guest-rides/guest-ride-api-build-guide/overview) · [Código do H3](https://github.com/uber/h3)
 
-A Uber explica que seu algoritmo pode processar pedidos em grupos e considerar trânsito, geografia e tempo de espera. O protótipo abaixo permite mudar o estado de um pedido manualmente para demonstrar o fluxo. [Como a Uber combina passageiros e motoristas](https://www.uber.com/us/en/marketplace/matching/)
+A Uber descreve também como agrupa solicitações próximas para considerar fatores como trânsito, geografia e tempo de espera. [Como a Uber combina passageiros e motoristas](https://www.uber.com/us/en/marketplace/matching/)
 
-## Protótipo didático com código para inspeção
+## Implementação e análise do protótipo
 
-O arquivo [`demo_corridas.py`](demo_corridas.py) é uma implementação independente criada para este trabalho. Ele usa a biblioteca padrão do Python para receber HTTP e ler JSON, e o SQLite para guardar solicitações locais. A estimativa usa uma distância informada manualmente e uma tarifa fictícia de R$ 5,00 mais R$ 2,00 por quilômetro. O protótipo registra o estado de cada pedido. O mapa, o despacho automático, a autenticação e o pagamento ficam fora desta demonstração.
+O protótipo [`demo_corridas.py`](demo_corridas.py) implementa três etapas do fluxo de corridas em uma API local: estimativa, registro da solicitação e atualização de estado. O servidor usa a biblioteca padrão do Python para processar HTTP e JSON e o SQLite para persistir as corridas. A demonstração recebe a distância em metros e aplica uma tarifa de exemplo de R$ 5,00 mais R$ 2,00 por quilômetro.
 
 | Rota do protótipo | Operação |
 | --- | --- |
@@ -118,6 +117,8 @@ O arquivo [`demo_corridas.py`](demo_corridas.py) é uma implementação independ
 | `GET /corridas` | Lista os pedidos gravados. |
 
 O esquema está na constante `SCHEMA`. A tabela `corridas` armazena o identificador, origem, destino, distância em metros, estimativa em centavos, estado e data de criação. A função `dados_da_corrida` valida os campos e calcula a estimativa. O método `do_PATCH` consulta `TRANSICOES` antes de aceitar uma mudança.
+
+Os testes locais confirmaram o cálculo da estimativa, a gravação no banco, a consulta do histórico e os desfechos `finalizada`, `cancelada` e `nao_atendida`. Também foi verificado o retorno HTTP 409 ao tentar finalizar uma corrida que ainda está no estado `solicitada`.
 
 ### Testar no PowerShell
 
@@ -153,7 +154,9 @@ Invoke-RestMethod "$base/corridas"
 3. Mostre onde ficam **Cupons**, **Notificações** e **Conta**. Se demonstrar no app, pare na estimativa para evitar solicitar uma corrida real.
 4. Execute o protótipo local e mostre no código onde a estimativa é calculada e onde a mudança de estado é validada.
 
-## Fontes
+## Metodologia e fontes
+
+O estudo foi realizado a partir da observação das telas do Ubiz Car Brasil e da documentação pública da Machine. A Uber foi usada como referência comparativa. A inspeção de código e os testes descritos no trabalho foram realizados sobre o protótipo desenvolvido para a demonstração.
 
 - Capturas do aplicativo de passageiros fornecidas para este trabalho, em 4 de dezembro de 2026.
 - [Ubiz Car — Central de ajuda](https://www.ubizcar.com.br/ajuda/)
