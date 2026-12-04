@@ -1,6 +1,6 @@
 # Ubiz Car Brasil — análise funcional do sistema de corridas
 
-O Ubiz Car é uma plataforma de mobilidade urbana que conecta passageiros a motoristas. O passageiro informa um destino, consulta a estimativa e confirma o pedido pelo aplicativo. O motorista recebe solicitações no aplicativo de motorista e pode consultar a distância até o passageiro antes de aceitar. [Ajuda da Ubiz Car](https://www.ubizcar.com.br/ajuda/) · [Aplicativo de motorista](https://play.google.com/store/apps/details?hl=pt-BR&id=br.com.ubizcarbahia.taxi.drivermachine)
+O Ubiz Car é uma plataforma de mobilidade urbana que conecta passageiros a motoristas. O passageiro informa um destino, consulta a estimativa e confirma o pedido pelo aplicativo. O motorista recebe solicitações no aplicativo de motorista e pode consultar a distância até o passageiro antes de aceitar.
 
 ## Telas e funcionalidades
 
@@ -35,8 +35,6 @@ Em **Cupons**, os descontos aparecem em valor fixo ou porcentagem, com a validad
 3. Se decidir seguir, o passageiro confirma o pedido e aguarda o atendimento.
 4. O motorista recebe a solicitação no aplicativo próprio. Com o atendimento confirmado, o passageiro pode visualizar os dados do motorista e do veículo e acompanhar a aproximação pelo mapa.
 5. O passageiro pode consultar o resultado da solicitação em **Atividade**. O histórico inclui corridas finalizadas, canceladas e não atendidas.
-
-[Ajuda da Ubiz Car](https://www.ubizcar.com.br/ajuda/) · [Identificação do motorista e do veículo](https://www.ubizcar.com.br/) · [Aplicativo de passageiros](https://play.google.com/store/apps/details?hl=pt-BR&id=br.com.ubizcarbahia.passenger.drivermachine)
 
 ```mermaid
 flowchart TD
@@ -82,8 +80,19 @@ O Ubiz Car usa a plataforma **Machine**, cuja API de integração permite estima
 
 | Operação | Rota | Como funciona |
 | --- | --- | --- |
-| Estimar | `POST /api/v2/integracao/corridas/estimativas` | Recebe origem e destino como endereços ou coordenadas. A resposta inclui a duração em minutos e a distância em quilômetros. Com `multicategorias` ativado, retorna também o preço estimado por categoria. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-estimativas) |
-| Solicitar | `POST /api/v2/integracao/corridas` | Registra o pedido com dados do passageiro e do trajeto. A resposta devolve o identificador `id_mch`, usado para consultar a corrida. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-criar) |
-| Acompanhar | `GET /api/v2/integracao/corridas/{id}/status` | Retorna o estado atual. Em centrais habilitadas, também informa a fase do atendimento e os horários de aproximação e chegada do motorista. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/get-status) |
+| Estimar | `POST /api/v2/integracao/corridas/estimativas` | Recebe origem e destino como endereços ou coordenadas. A resposta inclui a duração em minutos e a distância em quilômetros. Com `multicategorias` ativado, retorna também o preço estimado por categoria. |
+| Solicitar | `POST /api/v2/integracao/corridas` | Registra o pedido com dados do passageiro e do trajeto. A resposta devolve o identificador `id_mch`, usado para consultar a corrida. |
+| Acompanhar | `GET /api/v2/integracao/corridas/{id}/status` | Retorna o estado atual. Em centrais habilitadas, também informa a fase do atendimento e os horários de aproximação e chegada do motorista. |
 
-A Machine também oferece **webhooks**. Uma integração cadastrada pode receber um aviso quando a corrida muda de estado, sem fazer consultas repetidas. Alguns exemplos são `A` para aceita, `E` para em andamento, `C` para cancelada e `F` para finalizada. [Eventos e estados da corrida](https://docs.machine.global/pages/v2/referencia/webhooks/sobre)
+A Machine também oferece **webhooks**. Uma integração cadastrada pode receber um aviso quando a corrida muda de estado, sem fazer consultas repetidas. Alguns exemplos são `A` para aceita, `E` para em andamento, `C` para cancelada e `F` para finalizada.
+
+## Referências
+
+- [Ubiz Car — site oficial](https://www.ubizcar.com.br/)
+- [Ubiz Car — central de ajuda](https://www.ubizcar.com.br/ajuda/)
+- [Google Play — aplicativo de passageiros do Ubiz Car](https://play.google.com/store/apps/details?hl=pt-BR&id=br.com.ubizcarbahia.passenger.drivermachine)
+- [Google Play — aplicativo de motoristas do Ubiz Car](https://play.google.com/store/apps/details?hl=pt-BR&id=br.com.ubizcarbahia.taxi.drivermachine)
+- [API da Machine — estimar corrida](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-estimativas)
+- [API da Machine — criar corrida](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-criar)
+- [API da Machine — consultar status da corrida](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/get-status)
+- [API da Machine — webhooks, eventos e estados](https://docs.machine.global/pages/v2/referencia/webhooks/sobre)
