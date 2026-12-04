@@ -12,6 +12,14 @@ O Ubiz Car é uma plataforma de mobilidade urbana que conecta passageiros a moto
 | **Cupons** | Consultar o valor e a validade dos descontos disponíveis, aplicar um cupom ou resgatar um novo código. |
 | **Notificações** | Ler avisos e campanhas. A tela mostra datas e marca notificações novas. |
 
+### Início, Atividade e Conta
+
+| Início | Atividade | Conta |
+| --- | --- | --- |
+| <img src="docs/inicio.png" alt="Início do Ubiz Car com busca de destino e agendamento" width="210"> | <img src="docs/atividade.png" alt="Histórico com corridas finalizadas, canceladas e não atendidas" width="210"> | <img src="docs/conta.png" alt="Menu Conta com carteira, cupons, cartões, corridas agendadas e ajuda" width="210"> |
+
+As capturas foram editadas para ocultar a localização, os destinos, os horários e valores das corridas e os dados de perfil. Na aba **Atividade**, os estados das solicitações continuam visíveis para comparação com o fluxograma.
+
 ### Cupons no aplicativo do passageiro
 
 <img src="docs/cupons.png" alt="Tela do Ubiz Car com cupom de valor fixo, cupom percentual e botões para aplicar e resgatar" width="260">
