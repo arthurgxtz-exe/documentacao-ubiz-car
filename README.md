@@ -12,11 +12,11 @@ O Ubiz Car é uma plataforma de mobilidade urbana que conecta passageiros a moto
 | **Cupons** | Consultar descontos e prazos exibidos e acessar as opções **Aplicar** e **Resgatar cupom**. As regras de cálculo e combinação de descontos não foram verificadas. |
 | **Notificações** | Ler avisos e campanhas. A tela mostra datas e marca notificações novas. |
 
-### Aplicativo do passageiro
+### Cupons no aplicativo do passageiro
 
-<img src="https://play-lh.googleusercontent.com/u64ERQHQw3v0_PeUUmaGpk3ttNx6yoodBZK81azz0rh7Mq7_0CwRq__NvM4hmyl1m17UThJ9O8e9Lda8wyOVYA=w526-h296" alt="Captura oficial do aplicativo Ubiz Car Brasil" height="290">
+<img src="docs/cupons.png" alt="Tela do Ubiz Car com cupom de valor fixo, cupom percentual e botões para aplicar e resgatar" width="260">
 
-[Capturas oficiais no Google Play](https://play.google.com/store/apps/details?hl=pt-BR&id=br.com.ubizcarbahia.passenger.drivermachine)
+Captura fornecida para o trabalho, editada para ocultar os identificadores dos cupons. Ela mostra um desconto em valor fixo e outro em porcentagem, cada um com a validade indicada.
 
 ### Notificações
 
