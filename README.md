@@ -99,22 +99,9 @@ A Machine disponibiliza uma API de integração para sistemas externos. As opera
 | **Agendamento** | A central escolhe as categorias que aceitam reservas, a antecedência mínima para agendar e quando o pedido deve ser enviado ao motorista. A tela **Corridas agendadas** foi observada no app do Ubiz Car. [Agendamento na Machine](https://suporte.machine.global/hc/pt-br/articles/115005472448-Agendamento-de-Corridas-Programadas) |
 | **Cupons** | A central pode configurar desconto fixo ou percentual, prazo de validade, formas de pagamento elegíveis e limite de uso. As capturas do Ubiz Car mostram descontos fixos e percentuais. [Cupons promocionais na Machine](https://suporte.machine.global/hc/pt-br/articles/115003968834-Cupons-Promocionais) |
 
-## Referências de engenharia da Uber
-
-A **Guest Rides API** da Uber permite comparar as etapas de estimativa, solicitação e acompanhamento entre plataformas de mobilidade. O **H3**, publicado pela Uber, exemplifica como localizações podem ser indexadas em células hexagonais. [Fluxo da Guest Rides API](https://developer.uber.com/docs/guest-rides/guest-ride-api-build-guide/overview) · [Código do H3](https://github.com/uber/h3)
-
-A Uber descreve também como agrupa solicitações próximas para considerar fatores como trânsito, geografia e tempo de espera. [Como a Uber combina passageiros e motoristas](https://www.uber.com/us/en/marketplace/matching/)
-
-## Demonstração para a turma
-
-1. Mostre **Início** e explique o que o passageiro precisa informar para consultar o valor.
-2. Percorra o fluxograma e aponte os três resultados que podem aparecer em **Atividade**.
-3. Mostre onde ficam **Cupons**, **Notificações** e **Conta**. Se demonstrar no app, pare na estimativa para evitar solicitar uma corrida real.
-4. Mostre na documentação da Machine as operações de estimativa, solicitação e acompanhamento.
-
 ## Metodologia e fontes
 
-O estudo foi realizado a partir da observação das telas do Ubiz Car Brasil e da documentação pública da Machine. A Uber foi usada como referência comparativa. A análise técnica descreve a integração documentada pela Machine, com foco nas operações de corrida.
+O estudo foi realizado a partir da observação das telas do Ubiz Car Brasil e da documentação pública da Machine. A análise técnica descreve a integração documentada pela Machine, com foco nas operações de corrida.
 
 - Capturas do aplicativo de passageiros fornecidas para este trabalho, em 4 de dezembro de 2026.
 - [Ubiz Car — Central de ajuda](https://www.ubizcar.com.br/ajuda/)
