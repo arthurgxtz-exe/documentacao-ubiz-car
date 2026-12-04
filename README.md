@@ -57,11 +57,7 @@ Os três desfechos do fluxograma correspondem aos estados exibidos na aba **Ativ
 
 ### Vídeo do fluxo de corrida
 
-A demonstração da interface da Machine mostra a escolha do destino, a confirmação do pedido, o aceite pelo motorista e a avaliação ao fim da viagem.
-
-<img src="docs/fluxo-machine.gif" alt="Demonstração animada do fluxo de corrida entre passageiro e motorista na interface da Machine" width="420">
-
-[Abrir ou baixar o vídeo em resolução original](docs/MobilidadeFlow.webm)
+<img src="docs/fluxo-machine.gif" alt="Escolha do destino, confirmação do pedido, aceite pelo motorista e avaliação da corrida" width="420">
 
 ## Navegação do passageiro
 
