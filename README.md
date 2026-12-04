@@ -76,42 +76,12 @@ flowchart LR
     Conta --> Ajuda["Ajuda"]
 ```
 
-## Componentes do sistema
+## API da Machine
 
-| Componente | Função |
-| --- | --- |
-| **Aplicativo do passageiro** | Reúne a busca de destino, a estimativa, o pedido e o histórico de corridas. |
-| **Aplicativo do motorista** | Recebe solicitações e permite consultar a distância até o passageiro antes de aceitar. |
-| **Mapa** | A tela inicial apresenta um mapa com atribuição ao Google e um marcador de localização. |
-| **Conta e comunicação** | O passageiro acompanha o saldo da carteira, consulta cupons e recebe avisos no aplicativo. |
+A **Machine** lista o Ubiz Car entre os aplicativos que usam sua plataforma. A API pública de integração da Machine documenta três operações do fluxo de corridas. [Plataforma de mobilidade da Machine](https://drivermachine.com.br/)
 
-### Plataforma Machine
-
-O fundador do Ubiz Car relatou que o serviço migrou para a **Machine** em 2019. A Machine oferece uma plataforma personalizável com aplicativo de passageiros, aplicativo de motoristas e painel de gestão, que as empresas operam sob a própria marca. [Entrevista com o fundador](https://55content.com.br/entrevista/ex-vendedor-de-bolsas-cria-aplicativo-de-mobilidade-que-movimenta-r-10-milhoes-por-mes/) · [Plataforma de mobilidade da Machine](https://drivermachine.com.br/)
-
-A Machine disponibiliza uma API de integração para sistemas externos. As operações de estimativa, criação e acompanhamento de corridas estão resumidas abaixo. [API da Machine](https://suporte.machine.global/hc/pt-br/articles/14914022418075-API-da-Machine)
-
-### Operações da API de integração
-
-| Operação | Método e rota da Machine | Comportamento documentado |
+| Operação | Rota | Como funciona |
 | --- | --- | --- |
-| Estimar | `POST /api/v2/integracao/corridas/estimativas` | Recebe endereços ou coordenadas e pode calcular tempo, distância e preço por categoria. Se houver um cupom informado, o valor estimado pode incluir o desconto. [Estimar corrida](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-estimativas) |
-| Criar | `POST /api/v2/integracao/corridas` | Registra uma solicitação de corrida. [Criar corrida](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-criar) |
-| Acompanhar | `GET /api/v2/integracao/corridas/{id}/status` | Consulta o andamento da solicitação pelo identificador. A Machine também oferece webhooks para avisar sistemas integrados sobre eventos como o aceite e a chegada do motorista. [Consultar status](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/get-status) · [Webhooks](https://docs.machine.global/pages/v2/referencia/webhooks/sobre) |
-
-### Regras que a central pode configurar
-
-| Recurso | O que a Machine permite configurar |
-| --- | --- |
-| **Despacho** | A central pode distribuir a solicitação por proximidade, por fila em um ponto de apoio ou por área. No modo por proximidade, pode priorizar tempo estimado de chegada ou distância. Se ninguém aceitar após o ciclo configurado, a solicitação vai para a lista de pendentes da central. [Configuração do despacho](https://suporte.machine.global/hc/pt-br/articles/19467333796635-Como-configurar-o-despacho) · [Funcionamento do despacho](https://suporte.machine.global/hc/pt-br/articles/19467448429595-Funcionamento-do-Despacho) |
-| **Agendamento** | A central escolhe as categorias que aceitam reservas, a antecedência mínima para agendar e quando o pedido deve ser enviado ao motorista. A tela **Corridas agendadas** foi observada no app do Ubiz Car. [Agendamento na Machine](https://suporte.machine.global/hc/pt-br/articles/115005472448-Agendamento-de-Corridas-Programadas) |
-| **Cupons** | A central pode configurar desconto fixo ou percentual, prazo de validade, formas de pagamento elegíveis e limite de uso. As capturas do Ubiz Car mostram descontos fixos e percentuais. [Cupons promocionais na Machine](https://suporte.machine.global/hc/pt-br/articles/115003968834-Cupons-Promocionais) |
-
-## Metodologia e fontes
-
-O estudo foi realizado a partir da observação das telas do Ubiz Car Brasil e da documentação pública da Machine. A análise técnica descreve a integração documentada pela Machine, com foco nas operações de corrida.
-
-- Capturas do aplicativo de passageiros fornecidas para este trabalho, em 4 de dezembro de 2026.
-- [Ubiz Car — Central de ajuda](https://www.ubizcar.com.br/ajuda/)
-- [Ubiz Car Brasil — Google Play](https://play.google.com/store/apps/details?hl=pt-BR&id=br.com.ubizcarbahia.passenger.drivermachine)
-- [Ubiz Car Brasil - Motorista — Google Play](https://play.google.com/store/apps/details?hl=pt-BR&id=br.com.ubizcarbahia.taxi.drivermachine)
+| Estimar | `POST /api/v2/integracao/corridas/estimativas` | Recebe a origem e o destino e calcula uma estimativa de preço, distância e duração. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-estimativas) |
+| Solicitar | `POST /api/v2/integracao/corridas` | Registra o pedido de corrida e retorna um identificador. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-criar) |
+| Acompanhar | `GET /api/v2/integracao/corridas/{id}/status` | Usa o identificador da corrida para consultar sua situação. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/get-status) |
