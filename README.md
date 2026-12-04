@@ -82,6 +82,8 @@ A **Machine** lista o Ubiz Car entre os aplicativos que usam sua plataforma. A A
 
 | Operação | Rota | Como funciona |
 | --- | --- | --- |
-| Estimar | `POST /api/v2/integracao/corridas/estimativas` | Recebe a origem e o destino e calcula uma estimativa de preço, distância e duração. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-estimativas) |
-| Solicitar | `POST /api/v2/integracao/corridas` | Registra o pedido de corrida e retorna um identificador. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-criar) |
-| Acompanhar | `GET /api/v2/integracao/corridas/{id}/status` | Usa o identificador da corrida para consultar sua situação. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/get-status) |
+| Estimar | `POST /api/v2/integracao/corridas/estimativas` | Recebe origem e destino como endereços ou coordenadas. A resposta inclui a duração em minutos e a distância em quilômetros. Com `multicategorias` ativado, retorna também o preço estimado por categoria. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-estimativas) |
+| Solicitar | `POST /api/v2/integracao/corridas` | Registra o pedido com dados do passageiro e do trajeto. A resposta devolve o identificador `id_mch`, usado para consultar a corrida. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/post-criar) |
+| Acompanhar | `GET /api/v2/integracao/corridas/{id}/status` | Retorna o estado atual. Em centrais habilitadas, também informa a fase do atendimento e os horários de aproximação e chegada do motorista. [Documentação](https://docs.machine.global/pages/v2/referencia/corridas/endpoint/get-status) |
+
+A Machine também oferece **webhooks**. Uma integração cadastrada pode receber um aviso quando a corrida muda de estado, sem fazer consultas repetidas. Alguns exemplos são `A` para aceita, `E` para em andamento, `C` para cancelada e `F` para finalizada. [Eventos e estados da corrida](https://docs.machine.global/pages/v2/referencia/webhooks/sobre)
